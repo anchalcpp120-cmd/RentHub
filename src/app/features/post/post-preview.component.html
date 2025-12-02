@@ -1,0 +1,22 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <h2>Preview and Submit</h2>
+  
+  <div class="photos-section" *ngIf="preview?.images && preview?.images.length > 0">
+    <h3>Photos</h3>
+    <div class="photo-gallery">
+      <img *ngFor="let photo of preview?.images" [src]="photo" alt="Property photo" class="preview-photo"/>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div><strong>Property Type</strong><div>Apartment</div></div>
+    <div><strong>Rent</strong><div>{{preview?.price}} / month</div></div>
+    <div><strong>Address</strong><div>{{preview?.address}}</div></div>
+    <div><strong>Amenities</strong><div *ngFor="let a of preview?.amenities">{{a}}</div></div>
+    <div><strong>Description</strong><div>{{preview?.description}}</div></div>
+  </div>
+
+  <button (click)="edit()">Edit</button>
+  <button (click)="submit()">Submit</button>
+</div>

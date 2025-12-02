@@ -1,0 +1,10 @@
+<nav class="topnav">
+  <div class="brand">RentHub</div>
+  <div class="links">
+    <a routerLink="/">Home</a>
+    <a routerLink="/create">Create Post</a>
+    <a *ngIf="currentUserName" routerLink="/favourites">Favorites</a>
+    <span *ngIf="currentUserName">{{ currentUserName }} | <a href="#" (click)="logout()">Logout</a></span>
+    <span *ngIf="!currentUserName"><a routerLink="/login">Login</a> | <a routerLink="/register">Register</a></span>
+  </div>
+</nav>

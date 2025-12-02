@@ -1,0 +1,20 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <h2>My Favorites</h2>
+
+  <div *ngIf="isLoading" class="loading">
+    Loading your favorites...
+  </div>
+
+  <div *ngIf="!isLoading && favoritePosts.length === 0" class="empty-state">
+    <p>You haven't marked any properties as favorites yet.</p>
+    <a routerLink="/">Browse listings</a>
+  </div>
+
+  <div *ngIf="!isLoading && favoritePosts.length > 0" class="listings">
+    <app-listing-card *ngFor="let p of favoritePosts" [data]="p" [currentUserId]="currentUserId"
+      (view)="viewPost($event)"
+      (markFav)="markFavorite($event)">
+    </app-listing-card>
+  </div>
+</div>

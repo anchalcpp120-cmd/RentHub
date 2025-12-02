@@ -1,0 +1,277 @@
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.title-section h2 {
+  margin-bottom: 0;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edit-btn {
+  background-color: #2e7d32;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.edit-btn:hover {
+  background-color: #1b5e20;
+}
+
+.delete-btn {
+  background-color: #d32f2f;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  background-color: #b71c1c;
+}
+
+h3 {
+  color: #555;
+  margin-top: 25px;
+  margin-bottom: 15px;
+}
+
+/* Photo Gallery */
+.photos-gallery {
+  margin-bottom: 30px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+
+.main-photo {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail-photos {
+  display: flex;
+  gap: 5px;
+  padding: 10px;
+  background-color: #f0f0f0;
+  overflow-x: auto;
+}
+
+.thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid #ddd;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.thumbnail:hover {
+  transform: scale(1.1);
+  border-color: #4a90a4;
+}
+
+.thumbnail.active {
+  border-color: #4a90a4;
+  box-shadow: 0 0 8px rgba(74, 144, 164, 0.5);
+}
+
+div {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+strong {
+  color: #666;
+}
+
+.amenities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.amenity-tag {
+  background-color: #e8f4f8;
+  border: 1px solid #4a90a4;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #2c5aa0;
+  display: inline-block;
+}
+
+.comment-box {
+  background-color: #f5f5f5;
+  border-left: 4px solid #4a90a4;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+.comment-box strong {
+  color: #2c5aa0;
+}
+
+.comment-time {
+  color: #999;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.replies-count {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.view-replies-btn {
+  background-color: transparent;
+  color: #4a90a4;
+  padding: 5px 10px;
+  border: 1px solid #4a90a4;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  margin: 0;
+}
+
+.view-replies-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.replies-list {
+  margin-top: 10px;
+  margin-left: 20px;
+  border-left: 2px solid #ddd;
+  padding-left: 15px;
+}
+
+.reply-box {
+  background-color: #fafafa;
+  border-left: 3px solid #80c3da;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+}
+
+.reply-box strong {
+  color: #4a90a4;
+}
+
+.reply-form {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.reply-form form {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+}
+
+.reply-form textarea {
+  font-size: 13px;
+  min-height: 60px;
+}
+
+.reply-form button {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+form {
+  margin-top: 20px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  color: #666;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  margin-top: 5px;
+}
+
+button {
+  background-color: #4a90a4;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #357589;
+}
+
+a {
+  color: #2c5aa0;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+p {
+  margin: 10px 0;
+  color: #555;
+}
+

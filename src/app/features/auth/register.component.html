@@ -1,0 +1,14 @@
+<app-navbar></app-navbar>
+<div class="authbox">
+  <h2>Register</h2>
+  <form [formGroup]="regForm" (ngSubmit)="submit()">
+    <label>Name</label>
+    <input formControlName="name" />
+    <label>Email</label>
+    <input formControlName="email" />
+    <label>Password</label>
+    <input type="password" formControlName="password"/>
+    <div *ngIf="msg">{{msg}}</div>
+    <button type="submit">Register</button>
+  </form>
+</div>

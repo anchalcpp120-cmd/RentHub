@@ -1,0 +1,14 @@
+<app-navbar></app-navbar>
+<div class="authbox">
+  <h2>Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="submit()">
+    <label>Email</label>
+    <input formControlName="email"/>
+    <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">Valid email needed</div>
+
+    <label>Password</label>
+    <input type="password" formControlName="password"/>
+    <div *ngIf="error">{{error}}</div>
+    <button type="submit">Login</button>
+  </form>
+</div>

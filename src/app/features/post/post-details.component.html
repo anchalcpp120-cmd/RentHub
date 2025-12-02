@@ -1,0 +1,82 @@
+<app-navbar></app-navbar>
+<div class="container" *ngIf="post">
+  <div class="header-section">
+    <div class="title-section">
+      <h2>{{post.title}}</h2>
+      <div class="button-group" *ngIf="isOwner()">
+        <button (click)="editPost()" class="edit-btn">✎ Edit Property</button>
+        <button (click)="deletePost()" class="delete-btn">🗑 Delete Property</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="photos-gallery" *ngIf="post.images && post.images.length > 0">
+    <div class="main-photo">
+      <img [src]="post.images[mainImageIndex]" alt="Main property photo" />
+    </div>
+    <div class="thumbnail-photos" *ngIf="post.images.length > 1">
+      <img *ngFor="let img of post.images; let i = index" 
+           [src]="img" 
+           alt="Property photo" 
+           class="thumbnail"
+           [class.active]="i === mainImageIndex"
+           (click)="setMainImage(i)" />
+    </div>
+  </div>
+
+  <div><strong>Address:</strong> {{post.address}}</div>
+  <div><strong>Price:</strong> {{post.price}} <span *ngIf="post.priceMode">({{post.priceMode === 'perMonth' ? 'per Month' : 'Utilities Included'}})</span></div>
+  <div *ngIf="post.negotiable"><strong>Negotiable:</strong> Yes</div>
+  <div><strong>Description:</strong> {{post.description}}</div>
+
+  <h3>Property Details</h3>
+  <div *ngIf="post.furnished !== undefined"><strong>Furnished:</strong> {{post.furnished ? 'Yes' : 'No'}}</div>
+  <div *ngIf="post.shared !== undefined"><strong>Shared:</strong> {{post.shared ? 'Yes' : 'No'}}</div>
+  <div *ngIf="post.squareFeet"><strong>Square Feet:</strong> {{post.squareFeet}}</div>
+  <div *ngIf="post.stayType"><strong>Stay Type:</strong> {{post.stayType === 'long' ? 'Long Term' : post.stayType === 'short' ? 'Short Term' : 'Both'}}</div>
+
+  <h3 *ngIf="post.amenities && post.amenities.length > 0">Amenities & Features</h3>
+  <div *ngIf="post.amenities && post.amenities.length > 0" class="amenities-list">
+    <div *ngFor="let amenity of post.amenities" class="amenity-tag">{{amenity}}</div>
+  </div>
+
+  <h3>Comments</h3>
+  <div *ngFor="let c of post?.comments" class="comment-section">
+    <div class="comment-box">
+      <strong>{{c.userName}}</strong>
+      <small class="comment-time">{{c.createdAt | date: 'short'}}</small>
+      <p>{{c.text}}</p>
+      
+      <div *ngIf="c.replies && c.replies.length > 0" class="replies-count">
+        <button (click)="toggleReplies(c.id)" class="view-replies-btn">
+          {{expandedReplies[c.id] ? '▼' : '▶'}} {{c.replies.length}} Reply/Replies
+        </button>
+        <div *ngIf="expandedReplies[c.id]" class="replies-list">
+          <div *ngFor="let reply of c.replies" class="reply-box">
+            <strong>{{reply.userName}}</strong>
+            <small class="comment-time">{{reply.createdAt | date: 'short'}}</small>
+            <p>{{reply.text}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="canReply()" class="reply-form">
+        <form [formGroup]="replyForms[c.id]" (ngSubmit)="submitReply(c.id)">
+          <textarea formControlName="text" placeholder="Reply to this comment..."></textarea>
+          <button type="submit" [disabled]="replyForms[c.id]?.invalid">Reply</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="currentUserId">
+    <form [formGroup]="commentForm" (ngSubmit)="submitComment()">
+      <label>Leave a comment</label>
+      <textarea formControlName="text"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+  <div *ngIf="!currentUserId">
+    <p>Please <a routerLink="/login">login</a> to comment.</p>
+  </div>
+</div>
